@@ -24,9 +24,14 @@ describe("Tag tests", () => {
 
     describe("Methods tests", () => {
       describe("Params tests", () => {
-        const defaultParams = { api_key: "SOME_NICE_API_KEY", format: "json" };
+        let expectedParams: URLSearchParams;
 
         beforeEach(() => {
+          expectedParams = new URLSearchParams([
+            ["format", "json"],
+            ["api_key", mockApiKey],
+          ]);
+
           mockedAxios.get.mockImplementationOnce(() =>
             Promise.resolve({ data: {} }),
           );
@@ -36,12 +41,12 @@ describe("Tag tests", () => {
           await tagService.getInfo({ tag: "disco", lang: "pt" });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "tag.getInfo",
-              tag: "disco",
-              lang: "pt",
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["tag", "disco"],
+              ["lang", "pt"],
+              ["method", "tag.getInfo"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -49,11 +54,11 @@ describe("Tag tests", () => {
           await tagService.getSimilar({ tag: "disco" });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "tag.getSimilar",
-              tag: "disco",
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["tag", "disco"],
+              ["method", "tag.getSimilar"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -61,13 +66,13 @@ describe("Tag tests", () => {
           await tagService.getTopAlbums({ tag: "disco", limit: "5", page: 1 });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "tag.getTopAlbums",
-              tag: "disco",
-              limit: "5",
-              page: 1,
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["tag", "disco"],
+              ["limit", "5"],
+              ["page", "1"],
+              ["method", "tag.getTopAlbums"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -75,13 +80,13 @@ describe("Tag tests", () => {
           await tagService.getTopArtists({ tag: "disco", limit: "5", page: 1 });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "tag.getTopArtists",
-              tag: "disco",
-              limit: "5",
-              page: 1,
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["tag", "disco"],
+              ["limit", "5"],
+              ["page", "1"],
+              ["method", "tag.getTopArtists"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -89,10 +94,10 @@ describe("Tag tests", () => {
           await tagService.getTopTags();
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "tag.getTopTags",
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["method", "tag.getTopTags"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -100,13 +105,13 @@ describe("Tag tests", () => {
           await tagService.getTopTracks({ tag: "disco", limit: "5", page: 1 });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "tag.getTopTracks",
-              tag: "disco",
-              limit: "5",
-              page: 1,
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["tag", "disco"],
+              ["limit", "5"],
+              ["page", "1"],
+              ["method", "tag.getTopTracks"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -114,11 +119,11 @@ describe("Tag tests", () => {
           await tagService.getWeeklyChartList({ tag: "disco" });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "tag.getWeeklyChartList",
-              tag: "disco",
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["tag", "disco"],
+              ["method", "tag.getWeeklyChartList"],
+              ...expectedParams,
+            ]),
           });
         });
       });

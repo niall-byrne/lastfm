@@ -25,9 +25,14 @@ describe("Track tests", () => {
 
     describe("Methods tests", () => {
       describe("Params tests", () => {
-        const defaultParams = { api_key: mockApiKey, format: "json" };
+        let expectedParams: URLSearchParams;
 
         beforeEach(() => {
+          expectedParams = new URLSearchParams([
+            ["format", "json"],
+            ["api_key", mockApiKey],
+          ]);
+
           mockedAxios.get.mockImplementationOnce(() =>
             Promise.resolve({ data: {} }),
           );
@@ -41,12 +46,12 @@ describe("Track tests", () => {
             });
 
             expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-              params: {
-                method: "track.getInfo",
-                artist: "God Is An Astronaut",
-                track: "Sunrise in Aries",
-                ...defaultParams,
-              },
+              params: new URLSearchParams([
+                ["artist", "God Is An Astronaut"],
+                ["track", "Sunrise in Aries"],
+                ["method", "track.getInfo"],
+                ...expectedParams,
+              ]),
             });
           });
 
@@ -56,11 +61,11 @@ describe("Track tests", () => {
             });
 
             expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-              params: {
-                method: "track.getInfo",
-                mbid: "134010da-9200-4c25-84c3-578626feb2e9",
-                ...defaultParams,
-              },
+              params: new URLSearchParams([
+                ["mbid", "134010da-9200-4c25-84c3-578626feb2e9"],
+                ["method", "track.getInfo"],
+                ...expectedParams,
+              ]),
             });
           });
         });
@@ -73,12 +78,12 @@ describe("Track tests", () => {
             });
 
             expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-              params: {
-                method: "track.getTopTags",
-                artist: "God Is An Astronaut",
-                track: "Sunrise in Aries",
-                ...defaultParams,
-              },
+              params: new URLSearchParams([
+                ["artist", "God Is An Astronaut"],
+                ["track", "Sunrise in Aries"],
+                ["method", "track.getTopTags"],
+                ...expectedParams,
+              ]),
             });
           });
 

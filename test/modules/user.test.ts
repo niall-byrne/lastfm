@@ -24,9 +24,14 @@ describe("User tests", () => {
 
     describe("Methods tests", () => {
       describe("Params tests", () => {
-        const defaultParams = { api_key: "SOME_NICE_API_KEY", format: "json" };
+        let expectedParams: URLSearchParams;
 
         beforeEach(() => {
+          expectedParams = new URLSearchParams([
+            ["format", "json"],
+            ["api_key", mockApiKey],
+          ]);
+
           mockedAxios.get.mockImplementationOnce(() =>
             Promise.resolve({ data: {} }),
           );
@@ -41,14 +46,14 @@ describe("User tests", () => {
           });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "user.getFriends",
-              user: "castilh0s",
-              limit: 5,
-              page: 1,
-              recenttracks: false,
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["user", "castilh0s"],
+              ["limit", "5"],
+              ["page", "1"],
+              ["recenttracks", "false"],
+              ["method", "user.getFriends"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -56,11 +61,11 @@ describe("User tests", () => {
           await userService.getInfo({ user: "castilh0s" });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "user.getInfo",
-              user: "castilh0s",
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["user", "castilh0s"],
+              ["method", "user.getInfo"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -72,13 +77,13 @@ describe("User tests", () => {
           });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "user.getLovedTracks",
-              user: "castilh0s",
-              limit: 5,
-              page: 1,
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["user", "castilh0s"],
+              ["limit", "5"],
+              ["page", "1"],
+              ["method", "user.getLovedTracks"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -92,43 +97,43 @@ describe("User tests", () => {
           });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "user.getPersonalTags",
-              user: "castilh0s",
-              tag: "disco",
-              taggingtype: "album",
-              limit: 5,
-              page: 1,
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["user", "castilh0s"],
+              ["tag", "disco"],
+              ["taggingtype", "album"],
+              ["limit", "5"],
+              ["page", "1"],
+              ["method", "user.getPersonalTags"],
+              ...expectedParams,
+            ]),
           });
         });
 
         it("Should call getRecentTracks with the right params", async () => {
           await userService.getRecentTracks({
-            limit: 5,
             user: "castilh0s",
-            page: 1,
             from: Math.floor(
               new Date("Wed, 01 Jan 2020 00:00:00 GMT").getTime() / 1000,
             ),
-            extended: 1,
             to: Math.floor(
               new Date("Thu, 31 Dec 2020 00:00:00 GMT").getTime() / 1000,
             ),
+            extended: 1,
+            limit: 5,
+            page: 1,
           });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "user.getRecentTracks",
-              limit: 5,
-              user: "castilh0s",
-              page: 1,
-              from: 1577836800,
-              extended: 1,
-              to: 1609372800,
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["user", "castilh0s"],
+              ["from", "1577836800"],
+              ["to", "1609372800"],
+              ["extended", "1"],
+              ["limit", "5"],
+              ["page", "1"],
+              ["method", "user.getRecentTracks"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -141,14 +146,14 @@ describe("User tests", () => {
           });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "user.getTopAlbums",
-              user: "castilh0s",
-              limit: 5,
-              page: 1,
-              period: "7day",
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["user", "castilh0s"],
+              ["limit", "5"],
+              ["page", "1"],
+              ["period", "7day"],
+              ["method", "user.getTopAlbums"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -161,14 +166,14 @@ describe("User tests", () => {
           });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "user.getTopArtists",
-              user: "castilh0s",
-              limit: 5,
-              page: 1,
-              period: "7day",
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["user", "castilh0s"],
+              ["limit", "5"],
+              ["page", "1"],
+              ["period", "7day"],
+              ["method", "user.getTopArtists"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -176,12 +181,12 @@ describe("User tests", () => {
           await userService.getTopTags({ user: "castilh0s", limit: 5 });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "user.getTopTags",
-              user: "castilh0s",
-              limit: 5,
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["user", "castilh0s"],
+              ["limit", "5"],
+              ["method", "user.getTopTags"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -194,14 +199,14 @@ describe("User tests", () => {
           });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "user.getTopTracks",
-              user: "castilh0s",
-              limit: 5,
-              page: 1,
-              period: "7day",
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["user", "castilh0s"],
+              ["limit", "5"],
+              ["page", "1"],
+              ["period", "7day"],
+              ["method", "user.getTopTracks"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -213,13 +218,13 @@ describe("User tests", () => {
           });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "user.getWeeklyAlbumChart",
-              user: "castilh0s",
-              from: "1108296000",
-              to: "1108900800",
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["user", "castilh0s"],
+              ["from", "1108296000"],
+              ["to", "1108900800"],
+              ["method", "user.getWeeklyAlbumChart"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -231,13 +236,13 @@ describe("User tests", () => {
           });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "user.getWeeklyArtistChart",
-              user: "castilh0s",
-              from: "1108296000",
-              to: "1108900800",
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["user", "castilh0s"],
+              ["from", "1108296000"],
+              ["to", "1108900800"],
+              ["method", "user.getWeeklyArtistChart"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -245,11 +250,11 @@ describe("User tests", () => {
           await userService.getWeeklyChartList({ user: "castilh0s" });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "user.getWeeklyChartList",
-              user: "castilh0s",
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["user", "castilh0s"],
+              ["method", "user.getWeeklyChartList"],
+              ...expectedParams,
+            ]),
           });
         });
 
@@ -261,13 +266,13 @@ describe("User tests", () => {
           });
 
           expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-            params: {
-              method: "user.getWeeklyTrackChart",
-              user: "castilh0s",
-              from: "1108296000",
-              to: "1108900800",
-              ...defaultParams,
-            },
+            params: new URLSearchParams([
+              ["user", "castilh0s"],
+              ["from", "1108296000"],
+              ["to", "1108900800"],
+              ["method", "user.getWeeklyTrackChart"],
+              ...expectedParams,
+            ]),
           });
         });
       });

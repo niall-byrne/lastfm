@@ -25,9 +25,14 @@ describe("Album tests", () => {
 
     describe("Methods tests", () => {
       describe("Params tests", () => {
-        const defaultParams = { api_key: mockApiKey, format: "json" };
+        let expectedParams: URLSearchParams;
 
         beforeEach(() => {
+          expectedParams = new URLSearchParams([
+            ["format", "json"],
+            ["api_key", mockApiKey],
+          ]);
+
           mockedAxios.get.mockImplementationOnce(() =>
             Promise.resolve({ data: {} }),
           );
@@ -41,12 +46,12 @@ describe("Album tests", () => {
             });
 
             expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-              params: {
-                method: "album.getInfo",
-                artist: "God Is An Astronaut",
-                album: "Age of the Fifth Sun",
-                ...defaultParams,
-              },
+              params: new URLSearchParams([
+                ["artist", "God Is An Astronaut"],
+                ["album", "Age of the Fifth Sun"],
+                ["method", "album.getInfo"],
+                ...expectedParams,
+              ]),
             });
           });
 
@@ -56,11 +61,11 @@ describe("Album tests", () => {
             });
 
             expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-              params: {
-                method: "album.getInfo",
-                mbid: "a36ab113-612d-4e2d-92f0-47ffda893f6a",
-                ...defaultParams,
-              },
+              params: new URLSearchParams([
+                ["mbid", "a36ab113-612d-4e2d-92f0-47ffda893f6a"],
+                ["method", "album.getInfo"],
+                ...expectedParams,
+              ]),
             });
           });
         });
@@ -73,12 +78,12 @@ describe("Album tests", () => {
             });
 
             expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-              params: {
-                method: "album.getTopTags",
-                artist: "God Is An Astronaut",
-                album: "Age of the Fifth Sun",
-                ...defaultParams,
-              },
+              params: new URLSearchParams([
+                ["artist", "God Is An Astronaut"],
+                ["album", "Age of the Fifth Sun"],
+                ["method", "album.getTopTags"],
+                ...expectedParams,
+              ]),
             });
           });
 

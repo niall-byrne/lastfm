@@ -129,19 +129,40 @@ type Response =
   | IUserGetWeeklyTrackChart;
 
 export class ApiRequest {
+  protected createParams(definition: unknown): URLSearchParams {
+    const params = new URLSearchParams();
+
+    for (const [key, value] of Object.entries(definition)) {
+      if (value === undefined || value === null) {
+        continue;
+      }
+
+      if (Array.isArray(value)) {
+        value.forEach((v) => params.append(key, String(v)));
+        continue;
+      }
+
+      params.append(key, String(value));
+    }
+
+    return params;
+  }
+
   public async lastFm(
     method: string,
     apiKey: string,
     params?: Params,
   ): Promise<Response> {
+    const generatedParameters = this.createParams({
+      ...params,
+      method,
+      format: "json",
+      api_key: apiKey,
+    });
+
     try {
       const { data } = await axios.get("/2.0", {
-        params: {
-          ...params,
-          method,
-          format: "json",
-          api_key: apiKey,
-        },
+        params: generatedParameters,
       });
 
       return data;

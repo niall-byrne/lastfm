@@ -9,7 +9,7 @@ jest.mock("axios");
 
 const mockedAxios = axios as jest.Mocked<typeof axios>;
 
-describe("Artist tests", () => {
+describe.only("Artist tests", () => {
   const mockApiKey = "SOME_NICE_API_KEY";
   let artistService: Artist;
 
@@ -24,9 +24,14 @@ describe("Artist tests", () => {
 
     describe("Methods tests", () => {
       describe("Params tests", () => {
-        const defaultParams = { api_key: mockApiKey, format: "json" };
+        let expectedParams: URLSearchParams;
 
         beforeEach(() => {
+          expectedParams = new URLSearchParams([
+            ["format", "json"],
+            ["api_key", mockApiKey],
+          ]);
+
           mockedAxios.get.mockImplementationOnce(() =>
             Promise.resolve({ data: {} }),
           );
@@ -39,11 +44,11 @@ describe("Artist tests", () => {
             });
 
             expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-              params: {
-                method: "artist.getInfo",
-                artist: "God Is An Astronaut",
-                ...defaultParams,
-              },
+              params: new URLSearchParams([
+                ["artist", "God Is An Astronaut"],
+                ["method", "artist.getInfo"],
+                ...expectedParams,
+              ]),
             });
           });
 
@@ -53,11 +58,11 @@ describe("Artist tests", () => {
             });
 
             expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-              params: {
-                method: "artist.getInfo",
-                mbid: "e9dfc148-d5f6-425e-b80b-f99ed2bd7c09",
-                ...defaultParams,
-              },
+              params: new URLSearchParams([
+                ["mbid", "e9dfc148-d5f6-425e-b80b-f99ed2bd7c09"],
+                ["method", "artist.getInfo"],
+                ...expectedParams,
+              ]),
             });
           });
         });
@@ -69,11 +74,11 @@ describe("Artist tests", () => {
             });
 
             expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-              params: {
-                method: "artist.getTopAlbums",
-                artist: "God Is An Astronaut",
-                ...defaultParams,
-              },
+              params: new URLSearchParams([
+                ["artist", "God Is An Astronaut"],
+                ["method", "artist.getTopAlbums"],
+                ...expectedParams,
+              ]),
             });
           });
 
@@ -83,11 +88,11 @@ describe("Artist tests", () => {
             });
 
             expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-              params: {
-                method: "artist.getTopAlbums",
-                mbid: "e9dfc148-d5f6-425e-b80b-f99ed2bd7c09",
-                ...defaultParams,
-              },
+              params: new URLSearchParams([
+                ["mbid", "e9dfc148-d5f6-425e-b80b-f99ed2bd7c09"],
+                ["method", "artist.getTopAlbums"],
+                ...expectedParams,
+              ]),
             });
           });
         });
@@ -99,11 +104,11 @@ describe("Artist tests", () => {
             });
 
             expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-              params: {
-                method: "artist.getTopTags",
-                artist: "God Is An Astronaut",
-                ...defaultParams,
-              },
+              params: new URLSearchParams([
+                ["artist", "God Is An Astronaut"],
+                ["method", "artist.getTopTags"],
+                ...expectedParams,
+              ]),
             });
           });
 
@@ -113,11 +118,11 @@ describe("Artist tests", () => {
             });
 
             expect(mockedAxios.get).toHaveBeenLastCalledWith("/2.0", {
-              params: {
-                method: "artist.getTopTags",
-                mbid: "e9dfc148-d5f6-425e-b80b-f99ed2bd7c09",
-                ...defaultParams,
-              },
+              params: new URLSearchParams([
+                ["mbid", "e9dfc148-d5f6-425e-b80b-f99ed2bd7c09"],
+                ["method", "artist.getTopTags"],
+                ...expectedParams,
+              ]),
             });
           });
         });

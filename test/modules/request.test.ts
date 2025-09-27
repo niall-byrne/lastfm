@@ -13,8 +13,8 @@ const mockedAxios = axios as jest.Mocked<typeof axios>;
 const mockAxiosError: AxiosError = {
   isAxiosError: true,
   toJSON: jest.fn(),
-  config: null,
-  name: null,
+  config: undefined,
+  name: "Mock Name",
   message: "Test Error Message",
 };
 
@@ -37,6 +37,64 @@ describe("Request test", () => {
     beforeEach(() => (requestService = new ApiRequest()));
 
     describe("lastFm", () => {
+      describe("when a request is made with undefined parameters", () => {
+        beforeEach(() =>
+          mockedAxios.get.mockImplementationOnce(async () => ({
+            data: mockApiResponse,
+          })),
+        );
+
+        const arrange = async (): Promise<void> => {
+          (await requestService.lastFm(mockMethod, mockApiKey, {
+            ...mockParams,
+            limit: undefined,
+          })) as unknown as typeof mockApiResponse;
+        };
+
+        it("should call axios without the undefined params", async () => {
+          await arrange();
+          expect(mockedAxios.get).toHaveBeenCalledTimes(1);
+          expect(mockedAxios.get).toHaveBeenCalledWith("/2.0", {
+            params: new URLSearchParams([
+              ...new URLSearchParams(mockParams),
+              ["method", mockMethod],
+              ["format", "json"],
+              ["api_key", mockApiKey],
+            ]),
+          });
+        });
+      });
+
+      describe("when a request is made with a parameter comprising an array", () => {
+        beforeEach(() =>
+          mockedAxios.get.mockImplementationOnce(async () => ({
+            data: mockApiResponse,
+          })),
+        );
+
+        const arrange = async (): Promise<void> => {
+          (await requestService.lastFm(mockMethod, mockApiKey, {
+            user: ["User1", "User2"] as unknown as string,
+          })) as unknown as typeof mockApiResponse;
+        };
+
+        it("should call axios without the undefined params", async () => {
+          await arrange();
+          expect(mockedAxios.get).toHaveBeenCalledTimes(1);
+          expect(mockedAxios.get).toHaveBeenCalledWith("/2.0", {
+            params: new URLSearchParams([
+              ...new URLSearchParams([
+                ["user", "User1"],
+                ["user", "User2"],
+              ]),
+              ["method", mockMethod],
+              ["format", "json"],
+              ["api_key", mockApiKey],
+            ]),
+          });
+        });
+      });
+
       describe("When a request is successful", () => {
         let response: { mock: string };
 
@@ -47,11 +105,11 @@ describe("Request test", () => {
         );
 
         const arrange = async (): Promise<void> => {
-          response = ((await requestService.lastFm(
+          response = (await requestService.lastFm(
             mockMethod,
             mockApiKey,
             mockParams,
-          )) as unknown) as typeof mockApiResponse;
+          )) as unknown as typeof mockApiResponse;
         };
 
         it("should return the API response ", async () => {
@@ -61,14 +119,14 @@ describe("Request test", () => {
 
         it("should call axios with the correct params", async () => {
           await arrange();
-          expect(mockedAxios.get).toBeCalledTimes(1);
-          expect(mockedAxios.get).toBeCalledWith("/2.0", {
-            params: {
-              ...mockParams,
-              method: mockMethod,
-              format: "json",
-              api_key: mockApiKey,
-            },
+          expect(mockedAxios.get).toHaveBeenCalledTimes(1);
+          expect(mockedAxios.get).toHaveBeenCalledWith("/2.0", {
+            params: new URLSearchParams([
+              ...new URLSearchParams(mockParams),
+              ["method", mockMethod],
+              ["format", "json"],
+              ["api_key", mockApiKey],
+            ]),
           });
         });
       });
